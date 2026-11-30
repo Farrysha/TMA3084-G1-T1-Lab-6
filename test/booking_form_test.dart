@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hotel_reservation_app/rooms/booking_form_page.dart';
 import 'package:hotel_reservation_app/rooms/models/room_item.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildTestApp() {
   final sampleRoom = RoomItem(
@@ -12,7 +12,14 @@ Widget _buildTestApp() {
     imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
   );
 
+<<<<<<< HEAD
   return MaterialApp(home: BookingFormPage(room: sampleRoom));
+=======
+  return MaterialApp(
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: BookingFormPage(room: sampleRoom),
+  );
+>>>>>>> origin/main
 }
 
 Future<void> _selectDate(
