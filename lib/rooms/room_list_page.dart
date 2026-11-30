@@ -25,8 +25,7 @@ class _RoomListPageState extends State<RoomListPage> {
   List<RoomItem> get _visibleRooms {
     return _rooms.where((RoomItem room) {
       final bool withinBudget = room.nightlyRate <= _maxPrice.round();
-      final bool typeMatches =
-          _roomType == 'All' || room.roomType == _roomType;
+      final bool typeMatches = _roomType == 'All' || room.roomType == _roomType;
       final bool facilitiesMatch = _selectedFacilities.every(
         room.facilities.contains,
       );
@@ -77,10 +76,7 @@ class _RoomListPageState extends State<RoomListPage> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                if (visible.isEmpty)
-                  _emptyState()
-                else
-                  _roomPanels(visible),
+                if (visible.isEmpty) _emptyState() else _roomPanels(visible),
               ],
             ),
           ),

@@ -33,8 +33,7 @@ List<RoomItem> createSampleRooms() {
       nightlyRate: 320,
       roomType: 'King',
       facilities: const <String>['Wi-Fi', 'Breakfast', 'Swimming pool'],
-      imageUrl:
-          'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=60',
+      imageUrl: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=60',
     ),
     RoomItem(
       name: 'Double Bed Room',
@@ -44,8 +43,7 @@ List<RoomItem> createSampleRooms() {
       nightlyRate: 240,
       roomType: 'Double',
       facilities: const <String>['Wi-Fi', 'Parking'],
-      imageUrl:
-          'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=60',
+      imageUrl: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=60',
     ),
     RoomItem(
       name: 'Family Room',
@@ -60,8 +58,7 @@ List<RoomItem> createSampleRooms() {
         'Parking',
         'Swimming pool',
       ],
-      imageUrl:
-          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=60',
+      imageUrl: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=60',
     ),
     RoomItem(
       name: 'City King',
@@ -71,8 +68,7 @@ List<RoomItem> createSampleRooms() {
       nightlyRate: 400,
       roomType: 'King',
       facilities: const <String>['Wi-Fi', 'Breakfast', 'Parking'],
-      imageUrl:
-          'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=60',
+      imageUrl: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=60',
     ),
   ];
 }
