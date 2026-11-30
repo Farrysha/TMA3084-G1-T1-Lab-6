@@ -12,29 +12,19 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  static const Color _deep = AppTheme.deepTeal; //headings/sliders/ icons
+  static const Color _deep = AppTheme.deepTeal; //headings/icons
   static const Color _fieldBg = AppTheme.sand; //date tiles
 
   //---- State ----
   DateTime? _checkIn;
   DateTime? _checkOut;
-  double _adults = 3;
-  double _children = 1;
-  final Map<String, bool> _extras = {
-    'Breakfast': false,
-    'Airport Pickup': true,
-    'Spa Access': false,
-  };
-  String _roomView = 'Sea View';
   int _expandedIndex = -1; //which info panel is open (-1 = none)
 
   static const List<_InfoItem> _infoItems = [
     _InfoItem(
       icon: Icons.pool,
       title: 'Facilities',
-      body:
-          'Rooftop Infinity Pool, 24-hour gym, Spa & Sauna, Free Wi-Fi and a '
-          'Business Lounge.',
+      body: 'Rooftop Infinity Pool, 24-hour gym, Spa & Sauna, Free Wi-Fi and a Business Lounge.',
     ),
     _InfoItem(
       icon: Icons.restaurant,
@@ -158,17 +148,68 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 child: Column(
                   children: [
+                    _buildGreeting(),
+                    const SizedBox(height: 14),
+                    _buildHeroImage(),
+                    const SizedBox(height: 14),
                     _buildReservationCard(),
                     const SizedBox(height: 16),
                     _buildInfoPanels(),
                     const SizedBox(height: 20),
                     _buildRoomsButton(),
+                    const SizedBox(height: 10),
+                    _buildSignOutButton(),
                     const SizedBox(height: 8),
                   ],
                 ),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGreeting() {
+    return const Align(
+      alignment: Alignment.centerLeft,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Welcome back, Guest',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.ink,
+            ),
+          ),
+          SizedBox(height: 4),
+          Text(
+            'Where would you like to stay?',
+            style: TextStyle(fontSize: 14, color: AppTheme.mutedInk),
+          ),
+        ],
+      ),
+    );
+  }
+
+  //hotel banner image (falls back to the brand gradient if it can't load)
+  Widget _buildHeroImage() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppTheme.radius),
+      child: SizedBox(
+        height: 150,
+        width: double.infinity,
+        child: Image.network(
+          'https://media.istockphoto.com/id/146765403/photo/a-luxurious-florida-beach-hotel-during-sunrise.jpg?s=612x612&w=0&k=20&c=pxw9Q78KbvqV6_pS_C-v_m6S_WQjKWLBSdqgRtqMUUg=',
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => Container(
+            decoration: const BoxDecoration(gradient: AppTheme.brandGradient),
+            child: const Center(
+              child: Icon(Icons.apartment, size: 56, color: Colors.white70),
+            ),
+          ),
         ),
       ),
     );
@@ -210,71 +251,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   : 'Check-out: ${_formatDate(_checkOut!)}',
               onTap: _pickCheckOut,
             ),
-            const SizedBox(height: 16),
-
-            //sliders
-            _sectionLabel('Adults: ${_adults.round()}'),
-            Slider(
-              value: _adults,
-              min: 1,
-              max: 6,
-              divisions: 5,
-              label: _adults.round().toString(),
-              activeColor: _deep,
-              onChanged: (v) => setState(() => _adults = v),
-            ),
-            _sectionLabel('Children: ${_children.round()}'),
-            Slider(
-              value: _children,
-              min: 0,
-              max: 4,
-              divisions: 4,
-              label: _children.round().toString(),
-              activeColor: _deep,
-              onChanged: (v) => setState(() => _children = v),
-            ),
-            const SizedBox(height: 8),
-
-            //checkboxes
-            _sectionLabel('Extras'),
-            ..._extras.keys.map(
-              (name) => CheckboxListTile(
-                title: Text(name),
-                value: _extras[name],
-                dense: true,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                activeColor: _deep,
-                checkColor: Colors.white,
-                onChanged: (v) => setState(() => _extras[name] = v ?? false),
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            //radio buttons
-            _sectionLabel('Room View'),
-            RadioGroup<String>(
-              groupValue: _roomView,
-              onChanged: (String? value) {
-                if (value != null) {
-                  setState(() {
-                    _roomView = value;
-                  });
-                }
-              },
-              child: Column(
-                children: [
-                  ...['City View', 'Sea View'].map(
-                    (view) => RadioListTile<String>(
-                      title: Text(view),
-                      value: view,
-                      dense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      activeColor: _deep,
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -309,20 +285,6 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _sectionLabel(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 4, bottom: 2),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: _deep,
         ),
       ),
     );
@@ -382,6 +344,22 @@ class _DashboardPageState extends State<DashboardPage> {
       onPressed: _goToRooms,
       icon: const Icon(Icons.bed),
       label: const Text('View Available Rooms'),
+    );
+  }
+
+  Widget _buildSignOutButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        key: const Key('dashboardNavSignOut'),
+        onPressed: () => Navigator.pushNamedAndRemoveUntil(
+          context,
+          '/login',
+          (route) => false,
+        ),
+        icon: const Icon(Icons.logout_rounded),
+        label: const Text('Sign Out'),
+      ),
     );
   }
 }
