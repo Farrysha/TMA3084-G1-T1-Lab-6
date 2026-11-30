@@ -33,9 +33,9 @@ This log records AI assistance used while building the App. Each entry states th
     - Running `flutter test --coverage` after fixing `AC3` and `AC4` verified all four acceptance tests pass and increased `BookingFormPage` line coverage from `58.3%` (`56/96`) to `99.0%` (`95/96`).[cite: 2, 3, 4, 5, 6, 7, 8]
 
 # Darrel Deo (106946)
-## Room list split and booking-form cleanup – Cursor
+## Room list split and booking-form cleanup – Codex
 
-- **AI Tool:** Cursor (Grok)
+- **AI Tool:** ChatGPT Codex
 - **Prompt Used:**
   > "Refactor this room_list_page.dart file because it has become too large and difficult to maintain."
   >
