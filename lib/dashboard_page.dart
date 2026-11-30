@@ -124,7 +124,7 @@ class _DashboardPageState extends State<DashboardPage> {
               child: const SafeArea(
                 child: Center(
                   child: BrandWordmark(
-                    tagline: 'Welcome back! Find your perfect stay.',
+                    tagline: 'Find your perfect stay.',
                   ),
                 ),
               ),
