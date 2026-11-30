@@ -28,7 +28,6 @@ This log records AI assistance used while building the App. Each entry states th
   - Initial `AC3` date setup without backward month navigation when rolling over a month boundary.
 
 - **Reasons for Decisions:**
-<<<<<<< HEAD
     - `BookingFormPage` requires a non-null `RoomItem` (`room`) and defines specific keys (`guestName`, `guestEmail`, `checkIn`, `checkOut`, `bookNow`) and validation/snackbar strings that must match for `find.byKey` and `find.text` assertions to succeed.
     - Because `showDatePicker` sets `firstDate` to today and defaults check-out's initial date to the day after check-in, explicit month navigation (`Next month` / `Previous month`) prevents unintended month shifts during `AC3` and `AC4`.
     - Running `flutter test --coverage` after fixing `AC3` and `AC4` verified all four acceptance tests pass and increased `BookingFormPage` line coverage from `58.3%` (`56/96`) to `99.0%` (`95/96`).[cite: 2, 3, 4, 5, 6, 7, 8]
@@ -63,7 +62,5 @@ This log records AI assistance used while building the App. Each entry states th
   - The original file mixed the room model, the list screen, the booking form, and the preference widgets, so splitting them by role keeps the screens easier to maintain without changing behaviour.
   - The preference controls were removed because they were not wanted on the rooms booking form. Their widget files were then unused.
   - The dashboard reservation card was left as it is because it belongs to the dashboard page, not the room list.
-=======
   - Because `BookingFormPage` imports `package:material_ui/material_ui.dart`, `material_ui`'s `TextField` checks its own localization context; providing `material_ui`'s `MaterialApp` with `GlobalMaterialLocalizations.delegates` in `_buildTestApp()` resolves the error without altering production widget behavior.
   - Explicit forward/backward month navigation in `_selectDate` keeps `AC3` and `AC4` deterministic across month boundaries.
->>>>>>> origin/main

@@ -12,14 +12,10 @@ Widget _buildTestApp() {
     imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c',
   );
 
-<<<<<<< HEAD
-  return MaterialApp(home: BookingFormPage(room: sampleRoom));
-=======
   return MaterialApp(
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     home: BookingFormPage(room: sampleRoom),
   );
->>>>>>> origin/main
 }
 
 Future<void> _selectDate(
